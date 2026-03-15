@@ -1,0 +1,3251 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dita – Apartment 4A FODMAP Lab</title>
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Persoonlijke vegetarische FODMAP webapp in Big Bang Theory-sfeer." />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #060b13;
+      --panel: #0f1727;
+      --line: rgba(255,255,255,.09);
+      --text: #f4f7fb;
+      --muted: #9cacbf;
+      --green: #39d98a;
+      --green2: #19b56a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(59,130,246,.18), transparent 60%),
+        radial-gradient(900px 500px at 10% 20%, rgba(16,185,129,.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
+    .grid { display: grid; gap: 18px; grid-template-columns: 280px minmax(0,1fr); }
+    .sidebar, .phone, .card {
+      border: 1px solid rgba(255,255,255,.09);
+      background: linear-gradient(180deg, rgba(18,27,46,.95), rgba(10,15,26,.98));
+      box-shadow: var(--shadow);
+    }
+    .sidebar { border-radius: 28px; padding: 18px; position: sticky; top: 18px; height: fit-content; }
+    .brand { padding: 10px 12px 18px; border-bottom: 1px solid rgba(255,255,255,.09); margin-bottom: 12px; }
+    .brand h1 { font-size: 24px; margin: 0 0 8px; }
+    .brand p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .nav button { width:100%; border:0; background:transparent; color:var(--text); text-align:left; padding:13px 14px; border-radius:18px; margin:4px 0; cursor:pointer; font-size:15px; }
+    .nav button.active { background: rgba(57,217,138,.14); color:#d2ffe8; }
+    .nav button:hover { background: rgba(255,255,255,.05); }
+    .smallnote { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 12px; }
+    .phone { border-radius: 36px; overflow: hidden; }
+    .phone-top {
+      display:flex; justify-content:space-between; align-items:center; padding:18px 22px;
+      border-bottom: 1px solid rgba(255,255,255,.09); background: rgba(8,14,24,.9); position: sticky; top:0; z-index:20; backdrop-filter: blur(16px);
+    }
+    .phone-top .title { font-size: 18px; font-weight: 700; }
+    .phone-top .sub { font-size: 12px; color: var(--muted); }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:999px; font-size:12px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.04); }
+    .app { min-height: 860px; padding: 20px 20px 100px; }
+    .hero { display:grid; gap:18px; grid-template-columns: 1.35fr .95fr; }
+    .card { border-radius: 28px; padding: 18px; }
+    .hero-gradient {
+      background:
+        radial-gradient(420px 180px at 10% 0%, rgba(59,130,246,.22), transparent 65%),
+        radial-gradient(380px 180px at 90% 0%, rgba(16,185,129,.17), transparent 60%),
+        linear-gradient(180deg, rgba(19,32,56,.98), rgba(10,15,26,.98));
+    }
+    .kpis { display:grid; gap:14px; grid-template-columns: repeat(4,1fr); margin-top:18px; }
+    .kpi { padding: 16px; border: 1px solid rgba(255,255,255,.09); border-radius: 22px; background: rgba(255,255,255,.03); }
+    .kpi .n { font-size: 30px; font-weight: 700; margin-top: 8px; }
+    .buttons { display:grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 14px; }
+    .btn { border:0; cursor:pointer; border-radius:18px; height:48px; padding:0 16px; font-weight:700; background: rgba(255,255,255,.08); color:var(--text); }
+    .btn.primary { background: linear-gradient(180deg, var(--green), var(--green2)); color: #062514; }
+    .btn.light { background: #f4f7fb; color: #07111c; }
+    .phase-list button { display:block; width:100%; text-align:left; border:1px solid rgba(255,255,255,.09); padding:14px; border-radius:18px; margin-top:10px; background: rgba(255,255,255,.03); color:var(--text); cursor:pointer; }
+    .phase-list button.active { background: rgba(57,217,138,.10); border-color: rgba(57,217,138,.28); }
+    .muted { color: var(--muted); }
+    .row2, .two-col { display:grid; gap:18px; grid-template-columns: 1.1fr .9fr; margin-top:18px; }
+    .two-col { grid-template-columns: .95fr 1.05fr; }
+    .rulebox { border-radius: 18px; padding: 14px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.04); }
+    .rulebox ul { margin: 10px 0 0 18px; padding: 0; }
+    .rulebox li { margin: 8px 0; color: var(--muted); }
+    .filters { display:flex; flex-wrap:wrap; gap: 10px; margin-top: 14px; }
+    .pill { border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.06); color:var(--text); border-radius:999px; padding:10px 14px; font-size:14px; cursor:pointer; }
+    .pill.active { background: rgba(57,217,138,.12); color:#d2ffe8; border-color: rgba(57,217,138,.3); }
+    .search, .formcard input, .formcard textarea, .formcard select {
+      width:100%; border:1px solid rgba(255,255,255,.09); background: rgba(5,12,22,.75); color:var(--text);
+      border-radius:16px; padding:12px 14px; font-size:15px; margin-top:10px;
+    }
+    .search { height:54px; font-size:18px; }
+    .formcard textarea { min-height:96px; resize: vertical; }
+    .gridcards, .listcol { display:grid; gap:12px; }
+    .foodcard, .entry { padding:16px; border-radius:24px; border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); }
+    .foodhead { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .status-arm { color:#6cf0b0; border-color: rgba(57,217,138,.22); background: rgba(57,217,138,.10); }
+    .status-letop { color:#ffd27d; border-color: rgba(240,180,76,.25); background: rgba(240,180,76,.10); }
+    .status-rijk { color:#ff9dad; border-color: rgba(255,114,133,.25); background: rgba(255,114,133,.10); }
+    .foodname { font-size:23px; font-weight:700; margin:0; }
+    .foodnote { color: var(--muted); margin-top: 10px; line-height: 1.55; }
+    .mealgrid { display:grid; gap:16px; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top:14px; }
+    .mealcard { overflow:hidden; border-radius:28px; border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); }
+    .mealhero {
+      height:138px; padding:18px; display:flex; justify-content:space-between; align-items:flex-end;
+      background:
+        radial-gradient(220px 100px at 20% 10%, rgba(16,185,129,.23), transparent 65%),
+        radial-gradient(220px 100px at 85% 0%, rgba(59,130,246,.18), transparent 65%),
+        linear-gradient(180deg, rgba(17,29,50,.98), rgba(9,15,24,.98));
+    }
+    .mealemoji { font-size:56px; }
+    .mealbody { padding:18px; }
+    .mealname { font-size:24px; font-weight:700; margin:0; }
+    .meta { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); margin:10px 0 14px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.04); padding:8px 10px; border-radius:999px; font-size:13px; color:var(--muted); }
+    .phasechip { color:#d2ffe8; background: rgba(57,217,138,.12); border-color: rgba(57,217,138,.28); }
+    .sectiontitle { font-size:14px; font-weight:700; margin:18px 0 10px; color:#dae2ee; }
+    .mealnote { margin-top:12px; padding:12px; border-radius:16px; border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.04); color:var(--muted); }
+    .rangebox { border-radius:18px; border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.04); padding:12px; margin-top:10px; }
+    .rangebox input[type=range] { width:100%; accent-color: var(--green); }
+    .tiny { font-size:13px; color: var(--muted); }
+    .footerbar { position:fixed; left:0; right:0; bottom:0; z-index:40; backdrop-filter: blur(18px); border-top:1px solid rgba(255,255,255,.09); background: rgba(7,11,18,.90); }
+    .footerinner { max-width:900px; margin:0 auto; display:grid; grid-template-columns:repeat(7,1fr); gap:6px; padding:10px; }
+    .tab { border:0; background:transparent; color:var(--muted); border-radius:16px; padding:10px 6px; cursor:pointer; font-size:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .tab.active { background: rgba(57,217,138,.14); color:#d2ffe8; }
+    .icon { font-size: 18px; }
+    .helper { margin-top:16px; padding:12px 14px; border-radius:16px; border:1px dashed rgba(255,255,255,.15); color:var(--muted); font-size:14px; }
+    @media (max-width: 980px) {
+      .grid, .hero, .row2, .two-col, .mealgrid, .kpis { grid-template-columns: 1fr; }
+      .sidebar { display:none; }
+      .app { padding-bottom:118px; }
+      .tab span.label { display:none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Apartment 4A FODMAP Lab</h1>
+        <p>Nerdy comfort-app met Big Bang-sfeer, vaste routines en vegetarische FODMAP-experimenten.</p>
+      </div>
+      <div class="nav" id="sidebarNav"></div>
+      <div class="smallnote">Alles wordt lokaal op dit apparaat opgeslagen. Amy zou het data-integriteit noemen; Penny zou het gewoon handig vinden.</div>
+    </aside>
+    <main class="phone">
+      <div class="phone-top">
+        <div><div class="sub">Persoonlijke webapp voor Dita</div><div class="title" id="topTitle">The Roommate Agreement</div></div>
+        <div class="badge">🧪 Lokaal opgeslagen</div>
+      </div>
+      <div class="app" id="app"></div>
+    </main>
+  </div>
+</div>
+<div class="footerbar"><div class="footerinner" id="footerNav"></div></div>
+<script>
+const STORAGE_KEY = "dita-fodmap-bbt-v4";
+const phases = [
+  { id:"eliminatie", label:"Eliminatie", desc:"6–8 weken tijdelijk FODMAP-rijke producten vermijden." },
+  { id:"herintroductie", label:"Herintroductie", desc:"Per groep stap voor stap testen wat klachten geeft." },
+  { id:"onderhoud", label:"Persoonlijk onderhoud", desc:"Werkbaar patroon opbouwen met wat goed verdragen wordt." }
+];
+const foods = [
+  {
+    "id": 1,
+    "category": "Eiwit",
+    "name": "Eieren",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Snelle veilige basis voor ontbijt, lunch of diner.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "Eiwit",
+    "name": "Tofu",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goede vegetarische basis voor roerbak, bowls en curry.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "Eiwit",
+    "name": "Tempé",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Stevig, vullend en handig als vleesvervanger.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "Eiwit",
+    "name": "Quorn",
+    "status": "FODMAP-arm",
+    "portion": "Check etiket",
+    "note": "Kies varianten zonder ui, knoflook of tarwepanering.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "Eiwit",
+    "name": "Soja-eiwit producten",
+    "status": "FODMAP-arm",
+    "portion": "Check etiket",
+    "note": "Gunstiger dan producten op basis van hele sojabonen.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 6,
+    "category": "Vleesvervanger",
+    "name": "Valess of Tivall met tarwe/lactose",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Broodkruim, tarwe of lactose maken dit vaak minder geschikt.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 7,
+    "category": "Vleesvervanger",
+    "name": "Vegetarische producten op basis van erwten",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Let extra op burgers, balletjes en kant-en-klaar.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 8,
+    "category": "Vleesvervanger",
+    "name": "Vegetarische producten op basis van bonen of linzen",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Vooral in de eerste fase liever vermijden.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 9,
+    "category": "Granen",
+    "name": "Rijst",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Veilige basis voor bowls en roerbak.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 10,
+    "category": "Granen",
+    "name": "Rijstnoedels",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Handig alternatief voor tarwenoedels.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 11,
+    "category": "Granen",
+    "name": "Quinoa",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Fijn als basis voor salades en warme bowls.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 12,
+    "category": "Granen",
+    "name": "Polenta",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Lekker met groenten en feta.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 13,
+    "category": "Granen",
+    "name": "Havermout",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Fijn ontbijtproduct.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 14,
+    "category": "Granen",
+    "name": "Speltbrood",
+    "status": "Let op",
+    "portion": "Persoonlijk verdragen",
+    "note": "Kan soms gunstiger zijn dan gewoon tarwebrood.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 15,
+    "category": "Granen",
+    "name": "Speltpasta",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed alternatief voor gewone pasta.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 16,
+    "category": "Granen",
+    "name": "Glutenvrij knäckebröd",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Handig voor tussendoor of lunch.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 17,
+    "category": "Granen",
+    "name": "Rijstwafels",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Check etiket op ui- of knoflookpoeder.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 18,
+    "category": "Granen",
+    "name": "Rijstcrackers",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Praktische snackbasis.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 19,
+    "category": "Granen",
+    "name": "Maïswafels",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed voor snelle trek.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 20,
+    "category": "Basis",
+    "name": "Aardappel",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Veelzijdige basis voor avondeten.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 21,
+    "category": "Basis",
+    "name": "Zoete aardappel",
+    "status": "Let op",
+    "portion": "Kleine portie",
+    "note": "Portiegrootte is belangrijk.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 22,
+    "category": "Groente",
+    "name": "Andijvie",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt in stamppot, salade of roerbak.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 23,
+    "category": "Groente",
+    "name": "Aubergine",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed voor traybakes en pasta.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 24,
+    "category": "Groente",
+    "name": "Augurk",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Handig bij lunch of als topping.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 25,
+    "category": "Groente",
+    "name": "Bamboescheuten",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Fijn in wokgerechten.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 26,
+    "category": "Groente",
+    "name": "Broccoli",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Portiegevoelig.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 27,
+    "category": "Groente",
+    "name": "Champignons uit blik",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Gunstiger dan verse champignons.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 28,
+    "category": "Groente",
+    "name": "Chilipeper",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Let wel op persoonlijke gevoeligheid voor pittig.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 29,
+    "category": "Groente",
+    "name": "Courgette",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Veelzijdige veilige groente.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 30,
+    "category": "Groente",
+    "name": "Choi sam",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Prima wokgroente.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 31,
+    "category": "Groente/Smaakmaker",
+    "name": "Gember",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Geeft veel smaak zonder ui of knoflook.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 32,
+    "category": "Groente/Smaakmaker",
+    "name": "Kappertjes",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Lekker in salades en pasta.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 33,
+    "category": "Groente",
+    "name": "Witte kool",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Kleine portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 34,
+    "category": "Groente",
+    "name": "Rode kool",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Kleine portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 35,
+    "category": "Groente",
+    "name": "Komkommer",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Licht en fris.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 36,
+    "category": "Groente",
+    "name": "Knolraap",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Kan in ovenschotels of puree.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 37,
+    "category": "Groente",
+    "name": "Knolselderij",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Ook fijn als puree of uit de oven.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 38,
+    "category": "Groente",
+    "name": "Lente-ui, groene deel",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed alternatief voor ui-smaak.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 39,
+    "category": "Groente",
+    "name": "Maiskolf",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Gunstiger dan mais uit blik.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 40,
+    "category": "Groente",
+    "name": "Meiknol",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Milde groente voor oven of pan.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 41,
+    "category": "Groente",
+    "name": "Oesterzwammen",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Beter dan gewone champignons.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 42,
+    "category": "Groente",
+    "name": "Okra",
+    "status": "Let op",
+    "portion": "Beperkt",
+    "note": "Kleine portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 43,
+    "category": "Groente",
+    "name": "Olijven",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goede smaakmaker of snack.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 44,
+    "category": "Groente",
+    "name": "Paksoi",
+    "status": "Let op",
+    "portion": "Max 100 gram",
+    "note": "Fijne wokgroente.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 45,
+    "category": "Groente",
+    "name": "Paprika rood",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Veilige standaardgroente.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 46,
+    "category": "Groente",
+    "name": "Paprika geel",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed voor roerbak en oven.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 47,
+    "category": "Groente",
+    "name": "Paprika groen",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Iets gevoeliger qua portie.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 48,
+    "category": "Groente",
+    "name": "Pastinaak",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Lekker in traybakes of puree.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 49,
+    "category": "Groente",
+    "name": "Pompoen",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Fijn in risotto, curry en ovenmaaltijden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 50,
+    "category": "Groente",
+    "name": "Prei, groene deel",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Alleen het groene deel gebruiken.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 51,
+    "category": "Groente",
+    "name": "Radijs",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Knapperig en fris.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 52,
+    "category": "Groente",
+    "name": "Sla",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Veilige saladebasis.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 53,
+    "category": "Groente",
+    "name": "Snijbiet",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed met pasta of aardappels.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 54,
+    "category": "Groente",
+    "name": "Snijbonen",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Kleine portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 55,
+    "category": "Groente",
+    "name": "Sperziebonen",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Portie is bepalend.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 56,
+    "category": "Groente",
+    "name": "Spinazie",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Heel bruikbaar in vegetarische avondmaaltijden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 57,
+    "category": "Groente",
+    "name": "Taugé",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Makkelijk voor wokgerechten.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 58,
+    "category": "Groente",
+    "name": "Tomaat",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Ook als tomatenpuree of saus.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 59,
+    "category": "Groente",
+    "name": "Venkel",
+    "status": "Let op",
+    "portion": "Max 1 opscheplepel",
+    "note": "Kleine portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 60,
+    "category": "Groente",
+    "name": "Waterkers",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Leuk als topping of salade.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 61,
+    "category": "Groente",
+    "name": "Witlof",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt voor oven of salade.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 62,
+    "category": "Groente",
+    "name": "Wortel",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Ook handig als snackgroente.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 63,
+    "category": "Groente",
+    "name": "Artisjok",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later individueel testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 64,
+    "category": "Groente",
+    "name": "Asperge",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later individueel testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 65,
+    "category": "Groente/Fruit",
+    "name": "Avocado",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Veel mensen ervaren dit als ongunstig.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 66,
+    "category": "Groente",
+    "name": "Bleekselderij",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Beter later pas testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 67,
+    "category": "Groente",
+    "name": "Bloemkool",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Veelvoorkomende trigger.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 68,
+    "category": "Groente",
+    "name": "Boerenkool",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Niet ideaal in de eerste fase.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 69,
+    "category": "Groente",
+    "name": "Verse champignons",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Kies liever champignons uit blik of oesterzwam.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 70,
+    "category": "Groente",
+    "name": "Doperwten",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later pas testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 71,
+    "category": "Groente/Smaakmaker",
+    "name": "Knoflook",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Ook kleine hoeveelheden kunnen klachten geven.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 72,
+    "category": "Groente",
+    "name": "Lente-ui, witte deel",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Gebruik alleen het groene deel.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 73,
+    "category": "Groente",
+    "name": "Mais uit blik",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Niet hetzelfde als een verse maiskolf.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 74,
+    "category": "Groente",
+    "name": "Peultjes",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Pas later testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 75,
+    "category": "Groente",
+    "name": "Prei, witte deel",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Gebruik alleen het groene deel.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 76,
+    "category": "Groente",
+    "name": "Rode biet",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Later individueel testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 77,
+    "category": "Groente",
+    "name": "Sjalot",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Vergelijkbaar met ui.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 78,
+    "category": "Groente",
+    "name": "Spruiten",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Later pas testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 79,
+    "category": "Groente",
+    "name": "Sugar snaps",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Niet handig in eliminatie.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 80,
+    "category": "Groente",
+    "name": "Tuinbonen",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Later individueel testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 81,
+    "category": "Groente/Smaakmaker",
+    "name": "Ui",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Ook verstopt in kruidenmixen, sauzen en bewerkte producten.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 82,
+    "category": "Groente",
+    "name": "Zongedroogde tomaten",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Niet verwarren met gewone tomaat.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 83,
+    "category": "Groente",
+    "name": "Zuurkool",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Later pas testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 84,
+    "category": "Fruit",
+    "name": "Druiven",
+    "status": "Let op",
+    "portion": "Niet meer dan 10",
+    "note": "Portie is belangrijk.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 85,
+    "category": "Fruit",
+    "name": "Frambozen",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt als tussendoor of in ontbijt.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 86,
+    "category": "Fruit",
+    "name": "Grapefruit",
+    "status": "Let op",
+    "portion": "Max 1/4 stuk",
+    "note": "Portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 87,
+    "category": "Fruit",
+    "name": "Guave",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Staat op de FODMAP-arme fruitlijst.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 88,
+    "category": "Fruit",
+    "name": "Kiwi",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Fijne dagelijkse keuze.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 89,
+    "category": "Fruit",
+    "name": "Kokosnoot",
+    "status": "Let op",
+    "portion": "Max 90 gram",
+    "note": "Portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 90,
+    "category": "Fruit",
+    "name": "Kumquats",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Klein citrusfruit.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 91,
+    "category": "Fruit",
+    "name": "Limoen",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Goed voor dressings en water.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 92,
+    "category": "Fruit",
+    "name": "Mandarijn",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Praktisch voor tussendoor.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 93,
+    "category": "Fruit",
+    "name": "Galia, honing- of cantaloupemeloen",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Veiliger dan watermeloen.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 94,
+    "category": "Fruit",
+    "name": "Papaja",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Goed verteerbare fruitoptie.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 95,
+    "category": "Fruit",
+    "name": "Passievrucht",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Leuk in yoghurt of ontbijt.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 96,
+    "category": "Fruit",
+    "name": "Sinaasappel",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Staat op de FODMAP-arme lijst.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 97,
+    "category": "Fruit",
+    "name": "Appel",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Klassieke trigger.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 98,
+    "category": "Fruit",
+    "name": "Braam",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later pas testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 99,
+    "category": "Fruit",
+    "name": "Kersen",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Veel mensen reageren hierop.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 100,
+    "category": "Fruit",
+    "name": "Lychee",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Beter later testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 101,
+    "category": "Fruit",
+    "name": "Mango",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Expliciet ongunstig.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 102,
+    "category": "Fruit",
+    "name": "Peer",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Belangrijke trigger bij veel mensen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 103,
+    "category": "Fruit",
+    "name": "Perzik",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later individueel testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 104,
+    "category": "Fruit",
+    "name": "Pruim",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Ook gedroogd ongunstig.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 105,
+    "category": "Fruit",
+    "name": "Watermeloen",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Niet verwarren met galia- of cantaloupemeloen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 106,
+    "category": "Gedroogd fruit",
+    "name": "Rozijnen",
+    "status": "Let op",
+    "portion": "Max 1 eetlepel",
+    "note": "Kleine portie kan.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 107,
+    "category": "Gedroogd fruit",
+    "name": "Gedroogde cranberries",
+    "status": "Let op",
+    "portion": "Max 1 eetlepel",
+    "note": "Kleine portie kan.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 108,
+    "category": "Gedroogd fruit",
+    "name": "Gedroogde banaan",
+    "status": "Let op",
+    "portion": "Max 1 handje",
+    "note": "Gedroogd fruit blijft portiegevoelig.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 109,
+    "category": "Zuivel",
+    "name": "Lactosevrije melk",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikte basis.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 110,
+    "category": "Zuivelalternatief",
+    "name": "Kokosmelk",
+    "status": "Let op",
+    "portion": "Max 250 ml",
+    "note": "Kleine portie is prima.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 111,
+    "category": "Zuivelalternatief",
+    "name": "Rijstmelk",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt alternatief.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 112,
+    "category": "Zuivelalternatief",
+    "name": "Amandelmelk",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt alternatief.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 113,
+    "category": "Zuivelalternatief",
+    "name": "Havermelk",
+    "status": "Let op",
+    "portion": "Max 200 ml per dag",
+    "note": "Kleine portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 114,
+    "category": "Zuivelalternatief",
+    "name": "Quinoamelk",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt alternatief.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 115,
+    "category": "Zuivelalternatief",
+    "name": "Sojamelk op basis van sojabonen",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Brochure maakt onderscheid tussen soja-eiwit en sojabonen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 116,
+    "category": "Zuivel",
+    "name": "Lactosevrije yoghurt",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Prima voor ontbijt of snack.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 117,
+    "category": "Zuivel",
+    "name": "Lactosevrije kwark",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Fijn eiwitrijk tussendoortje.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 118,
+    "category": "Zuivel",
+    "name": "Lactosevrije pudding",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Alleen als er geen FODMAP-rijke toevoegingen in zitten.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 119,
+    "category": "Zuivelalternatief",
+    "name": "Kokosyoghurt",
+    "status": "Let op",
+    "portion": "Max 250 ml",
+    "note": "Portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 120,
+    "category": "Zuivelalternatief",
+    "name": "Sorbetijs",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Af en toe iets fris.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 121,
+    "category": "Zuivelalternatief",
+    "name": "Waterijs",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Kies simpele varianten.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 122,
+    "category": "Zuivel",
+    "name": "Gewone yoghurt",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Gebruik liever lactosevrije varianten.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 123,
+    "category": "Zuivel",
+    "name": "Kefir",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Niet gunstig in de eerste fase.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 124,
+    "category": "Zuivel",
+    "name": "Karnemelk",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Liever lactosevrij alternatief.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 125,
+    "category": "Kaas",
+    "name": "Harde kazen",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Bijv. cheddar, Goudse, Edammer, Emmentaler.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 126,
+    "category": "Kaas",
+    "name": "Brie",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Gerijpte kaas.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 127,
+    "category": "Kaas",
+    "name": "Camembert",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Gerijpte kaas.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 128,
+    "category": "Kaas",
+    "name": "Feta",
+    "status": "Let op",
+    "portion": "Beperkt",
+    "note": "Kan, maar liever geen grote porties.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 129,
+    "category": "Kaas",
+    "name": "Mozzarella",
+    "status": "Let op",
+    "portion": "Beperkt",
+    "note": "Prima in bescheiden portie.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 130,
+    "category": "Kaas",
+    "name": "Ricotta",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Niet gunstig in de eerste fase.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 131,
+    "category": "Kaas",
+    "name": "Roomkaas",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Gebruik liever harde kaas of beperkte feta/mozzarella.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 132,
+    "category": "Kaas",
+    "name": "Hüttenkäse / cottage cheese",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later individueel testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 133,
+    "category": "Noten en zaden",
+    "name": "Pinda's",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Geschikt tussendoortje.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 134,
+    "category": "Noten en zaden",
+    "name": "Walnoten",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Geschikt in bescheiden portie.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 135,
+    "category": "Noten en zaden",
+    "name": "Pecannoten",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Geschikt in bescheiden portie.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 136,
+    "category": "Noten en zaden",
+    "name": "Paranoten",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Prima als snack of topping.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 137,
+    "category": "Noten en zaden",
+    "name": "Macadamia",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Geschikt in kleine portie.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 138,
+    "category": "Noten en zaden",
+    "name": "Amandelen",
+    "status": "Let op",
+    "portion": "Minder dan 10",
+    "note": "Portie is bepalend.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 139,
+    "category": "Noten en zaden",
+    "name": "Hazelnoten",
+    "status": "Let op",
+    "portion": "Minder dan 10",
+    "note": "Portie aanhouden.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 140,
+    "category": "Noten en zaden",
+    "name": "Pompoenpitten",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Goede topping.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 141,
+    "category": "Noten en zaden",
+    "name": "Pijnboompitten",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Goed in pasta of salade.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 142,
+    "category": "Noten en zaden",
+    "name": "Sesamzaad",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Prima als topping of in dressing.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 143,
+    "category": "Noten en zaden",
+    "name": "Chiazaad",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Fijn in ontbijt of pudding.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 144,
+    "category": "Noten en zaden",
+    "name": "Lijnzaad",
+    "status": "FODMAP-arm",
+    "portion": "Klein handje",
+    "note": "Kan in yoghurt of havermout.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 145,
+    "category": "Noten en zaden",
+    "name": "Cashewnoten",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Expliciet op de FODMAP-rijke notenlijst.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 146,
+    "category": "Noten en zaden",
+    "name": "Pistachenoten",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden in eliminatie",
+    "note": "Later pas testen.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 147,
+    "category": "Smaakmaker",
+    "name": "Azijn",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Goede basis voor dressings.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 148,
+    "category": "Smaakmaker",
+    "name": "Mayonaise",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Kies simpele varianten zonder problematische toevoegingen.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 149,
+    "category": "Smaakmaker",
+    "name": "Mosterd",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Handige smaakmaker.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 150,
+    "category": "Smaakmaker",
+    "name": "Sojasaus",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Zonder ui/knoflook of andere toevoegingen.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 151,
+    "category": "Smaakmaker",
+    "name": "Tamari",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Handig voor bowls en wokgerechten.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 152,
+    "category": "Smaakmaker",
+    "name": "Ketjap",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Kies een simpele variant.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 153,
+    "category": "Smaakmaker",
+    "name": "Tomatenpuree",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Handig voor sauzen en curry's.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 154,
+    "category": "Smaakmaker",
+    "name": "Tomatenketchup",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Kies een variant zonder ui/knoflook.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 155,
+    "category": "Smaakmaker",
+    "name": "Wasabi",
+    "status": "FODMAP-arm",
+    "portion": "Naar smaak",
+    "note": "Goed in kleine hoeveelheid.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 156,
+    "category": "Smaakmaker",
+    "name": "Asafoetida",
+    "status": "FODMAP-arm",
+    "portion": "Snufje",
+    "note": "Slim hulpmiddel om een ui-achtige smaak te geven zonder ui.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 157,
+    "category": "Smaakmaker",
+    "name": "Knoflookpoeder",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Net als verse knoflook ongunstig.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 158,
+    "category": "Smaakmaker",
+    "name": "Uipoeder",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Ook in kruidenmixen vaak verstopt.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 159,
+    "category": "Smaakmaker",
+    "name": "Kruidenmix met ui of knoflook",
+    "status": "FODMAP-rijk",
+    "portion": "Vermijden",
+    "note": "Kies liever losse kruiden.",
+    "phase": [
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 160,
+    "category": "Snack",
+    "name": "Popcorn",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt tussendoortje.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 161,
+    "category": "Snack",
+    "name": "Pure chocolade",
+    "status": "FODMAP-arm",
+    "portion": "Klein stukje",
+    "note": "Af en toe prima.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 162,
+    "category": "Snack",
+    "name": "Naturel chips van aardappel, mais of cassave",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Controleer wel op ui/knoflookpoeder.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 163,
+    "category": "Beleg",
+    "name": "Pindakaas",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Geschikt beleg.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 164,
+    "category": "Drank",
+    "name": "Water",
+    "status": "FODMAP-arm",
+    "portion": "Vrij",
+    "note": "Beste basisdrank.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 165,
+    "category": "Drank",
+    "name": "Thee",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Vermijd kruidenthee met appel, peer, cichorei of venkel als dat klachten geeft.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 166,
+    "category": "Drank",
+    "name": "Koffie",
+    "status": "FODMAP-arm",
+    "portion": "Normale portie",
+    "note": "Mits niet te sterk gezet.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  },
+  {
+    "id": 167,
+    "category": "Drank",
+    "name": "Frisdrank zonder sorbitol of xylitol",
+    "status": "Let op",
+    "portion": "Maximaal een glas per keer",
+    "note": "Gebruik met mate en let op glucose-fructosestroop.",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ]
+  }
+];
+const meals = [
+  {
+    "id": 1,
+    "emoji": "🥗",
+    "name": "Rijstbowl met tofu, spinazie en paprika",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijst",
+      "tofu",
+      "spinazie",
+      "paprika rood",
+      "tamari",
+      "gember",
+      "lente-ui groen"
+    ],
+    "recipe": "Kook de rijst. Bak tofu krokant met gember. Voeg paprika en spinazie toe en werk af met lente-ui groen.",
+    "notes": "Goede doordeweekse basis zonder ui of knoflook.",
+    "vegetarian": true
+  },
+  {
+    "id": 2,
+    "emoji": "🍝",
+    "name": "Speltpasta met courgette, tomaat en mozzarella",
+    "prep": 25,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "speltpasta",
+      "courgette",
+      "tomaat",
+      "mozzarella",
+      "basilicum",
+      "olijfolie"
+    ],
+    "recipe": "Kook de pasta. Bak courgette en tomaat kort. Meng alles met mozzarella en basilicum.",
+    "notes": "Kies een simpele saus zonder ui of knoflook.",
+    "vegetarian": true
+  },
+  {
+    "id": 3,
+    "emoji": "🍽️",
+    "name": "Traybake met pompoen, aardappel en feta",
+    "prep": 35,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "pompoen",
+      "aardappel",
+      "paprika geel",
+      "feta",
+      "olijfolie",
+      "paprikapoeder"
+    ],
+    "recipe": "Rooster aardappel, pompoen en paprika in de oven. Verkruimel feta erover aan het einde.",
+    "notes": "Heel fijn om in grotere hoeveelheid te maken.",
+    "vegetarian": true
+  },
+  {
+    "id": 4,
+    "emoji": "🍳",
+    "name": "Omeletwrap met spinazie en courgette",
+    "prep": 15,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "eieren",
+      "spinazie",
+      "courgette",
+      "paprika rood",
+      "lente-ui groen"
+    ],
+    "recipe": "Bak een dunne omelet, vul met gebakken groenten en rol op.",
+    "notes": "Lichte avondmaaltijd of stevige lunch.",
+    "vegetarian": true
+  },
+  {
+    "id": 5,
+    "emoji": "🥢",
+    "name": "Tempé roerbak met rijst en wortel",
+    "prep": 20,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "tempé",
+      "rijst",
+      "wortel",
+      "paprika",
+      "paksoi",
+      "gember"
+    ],
+    "recipe": "Kook rijst. Bak tempé goudbruin en voeg groenten toe. Breng op smaak met tamari.",
+    "notes": "Tempé wordt vaak lekkerder na kort marineren.",
+    "vegetarian": true
+  },
+  {
+    "id": 6,
+    "emoji": "🥔",
+    "name": "Gepofte aardappel met lactosevrije kruidenkwark",
+    "prep": 30,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "aardappel",
+      "lactosevrije kwark",
+      "bieslook",
+      "komkommer",
+      "tomaat",
+      "sla"
+    ],
+    "recipe": "Pof de aardappels. Meng kwark met bieslook en serveer met salade.",
+    "notes": "Heel praktisch op drukke dagen.",
+    "vegetarian": true
+  },
+  {
+    "id": 7,
+    "emoji": "🍲",
+    "name": "Quorn met polenta en aubergine-tomaat",
+    "prep": 30,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "quorn",
+      "polenta",
+      "aubergine",
+      "tomaat",
+      "paprika geel"
+    ],
+    "recipe": "Maak polenta. Stoof aubergine, tomaat en paprika zacht. Bak quorn apart en serveer samen.",
+    "notes": "Controleer quornvariant altijd even op toevoegingen.",
+    "vegetarian": true
+  },
+  {
+    "id": 8,
+    "emoji": "🍳",
+    "name": "Groene shakshuka zonder ui",
+    "prep": 20,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "eieren",
+      "spinazie",
+      "courgette",
+      "lente-ui groen",
+      "feta"
+    ],
+    "recipe": "Bak de groenten kort, maak kuiltjes en gaar de eieren in de pan. Eindig met feta.",
+    "notes": "Lekker met een klein stuk speltbrood als dat goed gaat.",
+    "vegetarian": true
+  },
+  {
+    "id": 9,
+    "emoji": "🍚",
+    "name": "Risotto met pompoen en spinazie",
+    "prep": 35,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "risottorijst",
+      "pompoen",
+      "spinazie",
+      "parmezaan",
+      "bouillon zonder ui of knoflook"
+    ],
+    "recipe": "Rooster pompoen. Maak risotto en roer op het einde spinazie en parmezaan erdoor.",
+    "notes": "Bouillonblokjes zijn vaak verraderlijk; check altijd het etiket.",
+    "vegetarian": true
+  },
+  {
+    "id": 10,
+    "emoji": "🍜",
+    "name": "Noedelbowl met tofu en paksoi",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijstnoedels",
+      "tofu",
+      "paksoi",
+      "wortel",
+      "gember",
+      "tamari"
+    ],
+    "recipe": "Week noedels. Roerbak tofu en groenten. Meng alles met een gember-tamari dressing.",
+    "notes": "Fijn alternatief voor pasta of rijst.",
+    "vegetarian": true
+  },
+  {
+    "id": 11,
+    "emoji": "🥗",
+    "name": "Quinoasalade met feta, komkommer en paprika",
+    "prep": 18,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "quinoa",
+      "feta",
+      "komkommer",
+      "paprika rood",
+      "olijven",
+      "limoen"
+    ],
+    "recipe": "Kook quinoa en laat afkoelen. Meng met groenten, feta en een simpele dressing.",
+    "notes": "Ook koud lekker als lunchrestje.",
+    "vegetarian": true
+  },
+  {
+    "id": 12,
+    "emoji": "🍳",
+    "name": "Ovenfrittata met aardappel en spinazie",
+    "prep": 30,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "eieren",
+      "aardappel",
+      "spinazie",
+      "tomaat",
+      "harde kaas"
+    ],
+    "recipe": "Bak aardappel kort voor, voeg spinazie en tomaat toe, schenk ei erover en gaar in oven of pan.",
+    "notes": "Goede meal-prep maaltijd.",
+    "vegetarian": true
+  },
+  {
+    "id": 13,
+    "emoji": "🍟",
+    "name": "Polentafriet met tomaat-komkommersalade",
+    "prep": 30,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "polenta",
+      "tomaat",
+      "komkommer",
+      "feta",
+      "olijfolie"
+    ],
+    "recipe": "Laat polenta opstijven, snijd in frieten en bak krokant. Serveer met salade.",
+    "notes": "Leuk als iets anders dan aardappels.",
+    "vegetarian": true
+  },
+  {
+    "id": 14,
+    "emoji": "🍝",
+    "name": "Pasta met oesterzwam, spinazie en roomvrije saus",
+    "prep": 25,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "speltpasta",
+      "oesterzwammen",
+      "spinazie",
+      "lactosevrije melk",
+      "parmezaan"
+    ],
+    "recipe": "Bak oesterzwammen goudbruin. Voeg spinazie toe en maak een snelle saus met lactosevrije melk en kaas.",
+    "notes": "Beter dan gewone champignonpasta.",
+    "vegetarian": true
+  },
+  {
+    "id": 15,
+    "emoji": "🍚",
+    "name": "Rijst met omeletreepjes en wokgroenten",
+    "prep": 18,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijst",
+      "eieren",
+      "wortel",
+      "paksoi",
+      "taugé",
+      "tamari"
+    ],
+    "recipe": "Maak een dunne omelet en snijd in reepjes. Roerbak groenten en serveer met rijst.",
+    "notes": "Snel, goedkoop en goed herhaalbaar.",
+    "vegetarian": true
+  },
+  {
+    "id": 16,
+    "emoji": "🥣",
+    "name": "Pompoenrisotto met feta en waterkers",
+    "prep": 35,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "risottorijst",
+      "pompoen",
+      "feta",
+      "waterkers",
+      "limoen"
+    ],
+    "recipe": "Rooster pompoen en roer door romige risotto. Top af met feta en waterkers.",
+    "notes": "Iets frisser door een beetje limoenrasp.",
+    "vegetarian": true
+  },
+  {
+    "id": 17,
+    "emoji": "🧀",
+    "name": "Aardappelplaat met aubergine, paprika en kaasblokjes",
+    "prep": 35,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "aardappel",
+      "aubergine",
+      "paprika geel",
+      "harde kaas in blokjes",
+      "olijfolie"
+    ],
+    "recipe": "Rooster alles op een plaat en voeg op het einde kaasblokjes toe.",
+    "notes": "Hou het simpel: olie, peper, zout en wat kruiden.",
+    "vegetarian": true
+  },
+  {
+    "id": 18,
+    "emoji": "🥕",
+    "name": "Quinoa met geroosterde wortel en feta",
+    "prep": 25,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "quinoa",
+      "wortel",
+      "feta",
+      "pompoenpitten",
+      "peterselie"
+    ],
+    "recipe": "Rooster wortel. Meng met warme quinoa, feta en pitten.",
+    "notes": "Licht maar wel vullend.",
+    "vegetarian": true
+  },
+  {
+    "id": 19,
+    "emoji": "🥚",
+    "name": "Rijstbowl met ei, komkommer en wortel",
+    "prep": 15,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijst",
+      "ei",
+      "komkommer",
+      "wortel",
+      "sesamzaad",
+      "sojasaus"
+    ],
+    "recipe": "Kook rijst, maak een zachtgekookt ei en vul aan met frisse groenten.",
+    "notes": "Heel fijne fallback-maaltijd.",
+    "vegetarian": true
+  },
+  {
+    "id": 20,
+    "emoji": "🍝",
+    "name": "Speltpasta met feta, tomaat en olijven",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "speltpasta",
+      "tomaat",
+      "feta",
+      "olijven",
+      "basilicum"
+    ],
+    "recipe": "Kook pasta en meng met warme tomaat, feta en olijven.",
+    "notes": "Snel en toch vol smaak.",
+    "vegetarian": true
+  },
+  {
+    "id": 21,
+    "emoji": "🍲",
+    "name": "Tempé met pompoen en quinoa",
+    "prep": 28,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "tempé",
+      "pompoen",
+      "quinoa",
+      "paprika rood",
+      "gember"
+    ],
+    "recipe": "Rooster pompoen, bak tempé en serveer met quinoa en paprika.",
+    "notes": "Stevige maaltijd met genoeg eiwit.",
+    "vegetarian": true
+  },
+  {
+    "id": 22,
+    "emoji": "🍜",
+    "name": "Rijstnoedels met oesterzwam en paksoi",
+    "prep": 18,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijstnoedels",
+      "oesterzwammen",
+      "paksoi",
+      "gember",
+      "tamari"
+    ],
+    "recipe": "Bak oesterzwammen kort aan, voeg paksoi toe en meng met noedels.",
+    "notes": "Heel fijne snelle wokmaaltijd.",
+    "vegetarian": true
+  },
+  {
+    "id": 23,
+    "emoji": "🍽️",
+    "name": "Aardappelspinazieschotel met ei en kaas",
+    "prep": 30,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "aardappel",
+      "spinazie",
+      "eieren",
+      "harde kaas"
+    ],
+    "recipe": "Kook aardappel voor, meng met spinazie en ei en gratineer kort met kaas.",
+    "notes": "Comfort food zonder ingewikkelde ingrediënten.",
+    "vegetarian": true
+  },
+  {
+    "id": 24,
+    "emoji": "🥗",
+    "name": "Quorn bowl met komkommer, paprika en rijst",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "quorn",
+      "rijst",
+      "komkommer",
+      "paprika geel",
+      "sesamzaad"
+    ],
+    "recipe": "Bak quorn, kook rijst en vul aan met frisse groenten.",
+    "notes": "Goed als neutrale maaltijd in drukke weken.",
+    "vegetarian": true
+  },
+  {
+    "id": 25,
+    "emoji": "🍅",
+    "name": "Tomatenpolenta met feta en spinazie",
+    "prep": 25,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "polenta",
+      "tomaat",
+      "feta",
+      "spinazie",
+      "olijfolie"
+    ],
+    "recipe": "Maak romige polenta, roer spinazie door tomaat en top met feta.",
+    "notes": "Warm en zacht, fijn op gevoelige dagen.",
+    "vegetarian": true
+  },
+  {
+    "id": 26,
+    "emoji": "🥬",
+    "name": "Wokbowl met tofu, paksoi en taugé",
+    "prep": 18,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "tofu",
+      "rijst",
+      "paksoi",
+      "taugé",
+      "gember",
+      "tamari"
+    ],
+    "recipe": "Bak tofu krokant, wok de groenten kort en serveer op rijst.",
+    "notes": "Snelle doordeweekse standaard.",
+    "vegetarian": true
+  },
+  {
+    "id": 27,
+    "emoji": "🫑",
+    "name": "Gevulde paprika met rijst en feta",
+    "prep": 35,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "paprika rood",
+      "rijst",
+      "tomaat",
+      "feta",
+      "olijven"
+    ],
+    "recipe": "Vul paprika’s met rijst, tomaat en feta en bak in de oven.",
+    "notes": "Goed maakbaar in dubbele portie.",
+    "vegetarian": true
+  },
+  {
+    "id": 28,
+    "emoji": "🥣",
+    "name": "Pompoensoep met feta-crumble en rijstwafels",
+    "prep": 30,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "pompoen",
+      "aardappel",
+      "lactosevrije melk",
+      "feta",
+      "rijstwafels"
+    ],
+    "recipe": "Kook pompoen en aardappel zacht en pureer. Serveer met feta.",
+    "notes": "Licht avondeten voor dagen met weinig trek.",
+    "vegetarian": true
+  },
+  {
+    "id": 29,
+    "emoji": "🍚",
+    "name": "Gebakken rijst met ei, wortel en lente-ui groen",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijst",
+      "ei",
+      "wortel",
+      "lente-ui groen",
+      "tamari"
+    ],
+    "recipe": "Gebruik liefst afgekoelde rijst en bak alles kort in een hete pan.",
+    "notes": "Makkelijk restjesgerecht.",
+    "vegetarian": true
+  },
+  {
+    "id": 30,
+    "emoji": "🥔",
+    "name": "Aardappeltray met courgette en mozzarella",
+    "prep": 30,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "aardappel",
+      "courgette",
+      "mozzarella",
+      "tomaat"
+    ],
+    "recipe": "Rooster aardappel en courgette en voeg later mozzarella en tomaat toe.",
+    "notes": "Eenvoudig en toegankelijk.",
+    "vegetarian": true
+  },
+  {
+    "id": 31,
+    "emoji": "🥙",
+    "name": "Quinoabowl met spinazie, feta en pompoenpitten",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "quinoa",
+      "spinazie",
+      "feta",
+      "pompoenpitten",
+      "komkommer"
+    ],
+    "recipe": "Kook quinoa en meng met spinazie, feta en pompoenpitten.",
+    "notes": "Ook goed als lunch de volgende dag.",
+    "vegetarian": true
+  },
+  {
+    "id": 32,
+    "emoji": "🍛",
+    "name": "Milde kokosrijst met tofu en wortel",
+    "prep": 25,
+    "difficulty": "Gemiddeld",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "rijst",
+      "tofu",
+      "kokosmelk",
+      "wortel",
+      "gember"
+    ],
+    "recipe": "Kook rijst, bak tofu en maak een milde saus met kokosmelk en gember.",
+    "notes": "Let op portie kokosmelk.",
+    "vegetarian": true
+  },
+  {
+    "id": 33,
+    "emoji": "🥬",
+    "name": "Snijbietpasta met harde kaas",
+    "prep": 20,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "speltpasta",
+      "snijbiet",
+      "parmezaan",
+      "olijfolie"
+    ],
+    "recipe": "Kook pasta en roer snijbiet en kaas erdoor.",
+    "notes": "Minimale ingrediënten, veel comfort.",
+    "vegetarian": true
+  },
+  {
+    "id": 34,
+    "emoji": "🧡",
+    "name": "Pastinaakplaat met feta en paprika",
+    "prep": 30,
+    "difficulty": "Makkelijk",
+    "phase": [
+      "eliminatie",
+      "herintroductie",
+      "onderhoud"
+    ],
+    "ingredients": [
+      "pastinaak",
+      "paprika geel",
+      "feta",
+      "olijfolie"
+    ],
+    "recipe": "Rooster pastinaak en paprika en voeg op het einde feta toe.",
+    "notes": "Zacht, zoetig en simpel.",
+    "vegetarian": true
+  }
+];
+const bristolTypes = [
+  { id:1, label:"Type 1", text:"Harde losse keutels" },
+  { id:2, label:"Type 2", text:"Worstvormig maar klonterig" },
+  { id:3, label:"Type 3", text:"Worst met scheurtjes" },
+  { id:4, label:"Type 4", text:"Glad en zacht" },
+  { id:5, label:"Type 5", text:"Zachte hoopjes" },
+  { id:6, label:"Type 6", text:"Moezelig, zachte stukjes" },
+  { id:7, label:"Type 7", text:"Waterdun" }
+];
+const nerdOneLiners = ["Sheldon zou dit een uiterst elegant eliminatieprotocol noemen.", "Leonard zou zeggen: hou het simpel, dan hou je het tenminste vol.", "Penny-regel van vanavond: liever een veilige bowl dan buikgedoe met bravoure.", "Amy zou hier absoluut een nette hypothese en een kleurcode aan hangen.", "Raj zou het liefst eerst de sociale context van het avondeten analyseren.", "Howard noemt het misschien over-engineered, maar het werkt wel.", "Bernadette zou heel direct zijn: check gewoon het etiket en ga door.", "Bazinga voor verborgen ui is alleen grappig zolang het geen klachten oplevert."];
+const roommateAgreement = ["Sheldon-clausule: verborgen ui en knoflook krijgen geen toegang tot de basisopstelling.", "Leonard-clausule: veilige maaltijden mogen zonder schuldgevoel worden herhaald.", "Penny-clausule: niet elk avondeten hoeft indrukwekkend te zijn als het wel rust geeft.", "Amy-clausule: nieuwe producten worden behandeld als experimenten, niet als spontane chaos.", "Howard-en-Raj-clausule: sociale eetsituaties tellen pas als succes als het protocol overeind blijft."];
+const protocolNotes = ["Sheldon zou willen dat avondeten reproduceerbaar is, dus herhaal veilige recepten gerust vaak.", "Amy zou zeggen: noteer porties, timing en klachten alsof het een nette studie is.", "Penny zou toevoegen: maak het niet ingewikkelder dan nodig voor een gewone dinsdagavond.", "Leonard zou vooral wantrouwig zijn bij bewerkte vegetarische producten met lange etiketten."];
+const defaultState = {
+  currentTab: "home",
+  profile: { name:"Dita", currentPhase:"eliminatie" },
+  mealLogs: [],
+  symptomLogs: [],
+  stoolLogs: [],
+  reintroductions: [],
+  favoriteMeals: [],
+  foodQuery: "", foodStatus: "all", foodCategory: "all", mealQuery: ""
+};
+const tabs = [
+  { id:"home", label:"Home", title:"The Roommate Agreement", icon:"🏠" },
+  { id:"foods", label:"Foods", title:"Sheldon’s Pantry Database", icon:"🗂️" },
+  { id:"meals", label:"Avondeten", title:"Penny’s Take-away Theorie", icon:"🍜" },
+  { id:"log", label:"Eetdagboek", title:"Amy’s Labjournaal", icon:"📝" },
+  { id:"symptoms", label:"Klachten", title:"Raj’s Klachtenobservatorium", icon:"❤️" },
+  { id:"stool", label:"Ontlasting", title:"Howard’s Bristol Observatorium", icon:"📊" },
+  { id:"reintro", label:"Herintro", title:"Amy’s Herintroductie-experimenten", icon:"🧪" }
+];
+let state = loadState();
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : Object.assign({}, defaultState); } catch(e) { return Object.assign({}, defaultState); } }
+function today() { return new Date().toISOString().slice(0,10); }
+function phaseLabel(id) { const p = phases.find(x => x.id === id); return p ? p.label : id; }
+function clsStatus(status) { if (status === "FODMAP-arm") return "status-arm"; if (status === "FODMAP-rijk") return "status-rijk"; return "status-letop"; }
+function renderNav() {
+  document.getElementById("topTitle").textContent = tabs.find(t => t.id === state.currentTab).title;
+  document.getElementById("sidebarNav").innerHTML = tabs.map(t => `<button class="${state.currentTab===t.id?'active':''}" data-nav="${t.id}">${t.icon} ${t.title}</button>`).join("");
+  document.getElementById("footerNav").innerHTML = tabs.map(t => `<button class="tab ${state.currentTab===t.id?'active':''}" data-nav="${t.id}"><span class="icon">${t.icon}</span><span class="label">${t.label}</span></button>`).join("");
+  document.querySelectorAll("[data-nav]").forEach(btn => btn.onclick = () => { state.currentTab = btn.dataset.nav; saveState(); render(); });
+}
+function homeView() {
+  const daily = nerdOneLiners[new Date().getDate() % nerdOneLiners.length];
+  const tm = state.mealLogs.filter(x => x.date === today()).length;
+  const ts = state.symptomLogs.filter(x => x.date === today()).length;
+  const tb = state.stoolLogs.filter(x => x.date === today()).length;
+  const latest = state.symptomLogs[state.symptomLogs.length-1];
+  return `
+    <div class="hero">
+      <section class="card hero-gradient">
+        <div class="badge">Apartment 4A · Vegetarisch · Protocol actief</div>
+        <h2 style="font-size:36px;margin:14px 0 8px;">The Roommate Agreement</h2>
+        <div class="muted" style="font-size:18px;line-height:1.5;">Vandaag in Apartment 4A: protocollen, comfort food en precies genoeg chaos om het herkenbaar te houden.</div>
+        <div class="rulebox" style="margin-top:16px;">${daily}</div>
+        <div class="filters"><div class="badge">Huidige fase: ${phaseLabel(state.profile.currentPhase)}</div></div>
+        <div class="buttons">
+          <button class="btn light" data-jump="log">Log maaltijd</button>
+          <button class="btn primary" data-jump="symptoms">Log klachten</button>
+          <button class="btn" data-jump="stool">Log ontlasting</button>
+          <button class="btn" data-jump="meals">Bekijk avondeten</button>
+        </div>
+      </section>
+      <section class="card">
+        <h3 style="margin:0 0 6px;">Sheldon’s Protocol Selector</h3>
+        <div class="muted">Elke grote doorbraak begint met een overdreven precies protocol.</div>
+        <div class="phase-list">
+          ${phases.map(p => `<button class="${state.profile.currentPhase===p.id?'active':''}" data-phase="${p.id}"><div style="font-weight:700;">${p.label}</div><div class="tiny" style="margin-top:4px;">${p.desc}</div></button>`).join("")}
+        </div>
+      </section>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="tiny">Maaltijden vandaag</div><div class="n">${tm}</div></div>
+      <div class="kpi"><div class="tiny">Klachten gelogd</div><div class="n">${ts}</div></div>
+      <div class="kpi"><div class="tiny">Ontlasting gelogd</div><div class="n">${tb}</div></div>
+      <div class="kpi"><div class="tiny">Foods in database</div><div class="n">${foods.length}</div></div>
+    </div>
+    <div class="row2">
+      <section class="card">
+        <h3 style="margin:0;">Leonard’s Whiteboard</h3>
+        <div class="muted" style="margin-top:6px;">De dagelijkse stand van zaken, alsof iemand het netjes op het whiteboard heeft gezet.</div>
+        <div class="rulebox" style="margin-top:14px;">
+          <div style="font-weight:700;margin-bottom:10px;">Eetdagboek</div>
+          ${state.mealLogs.filter(x => x.date===today()).slice(-3).map(m => `<div style="padding:10px 0;border-top:1px solid rgba(255,255,255,.09)"><strong>${m.mealType}</strong>: ${m.title}</div>`).join("") || '<div class="tiny">Nog geen maaltijden gelogd vandaag.</div>'}
+        </div>
+        <div class="rulebox" style="margin-top:14px;">
+          <div style="font-weight:700;margin-bottom:10px;">Laatste klachtenscore</div>
+          ${latest ? `<div class="tiny">Opgeblazen: ${latest.bloating}/10 · Buikpijn: ${latest.pain}/10 · Misselijkheid: ${latest.nausea}/10 · Vermoeidheid: ${latest.fatigue}/5</div>` : '<div class="tiny">Nog geen klachten ingevuld.</div>'}
+        </div>
+      </section>
+      <section class="card">
+        <h3 style="margin:0;">The Roommate Agreement</h3>
+        <div class="muted" style="margin-top:6px;">Een vriendelijk streng huishoudprotocol voor buikrust, comfort en minder sociale eetsituatie-paniek.</div>
+        <div class="rulebox" style="margin-top:14px;"><div style="font-weight:700;">Huishoudregels voor Apartment 4A</div><ul>$<li>Sheldon-clausule: verborgen ui en knoflook krijgen geen toegang tot de basisopstelling.</li><li>Leonard-clausule: veilige maaltijden mogen zonder schuldgevoel worden herhaald.</li><li>Penny-clausule: niet elk avondeten hoeft indrukwekkend te zijn als het wel rust geeft.</li><li>Amy-clausule: nieuwe producten worden behandeld als experimenten, niet als spontane chaos.</li><li>Howard-en-Raj-clausule: sociale eetsituaties tellen pas als succes als het protocol overeind blijft.</li></ul></div>
+        <div class="rulebox" style="margin-top:14px;"><div style="font-weight:700;">Protocolnotities van Sheldon en Amy</div><ul>$<li>Sheldon zou willen dat avondeten reproduceerbaar is, dus herhaal veilige recepten gerust vaak.</li><li>Amy zou zeggen: noteer porties, timing en klachten alsof het een nette studie is.</li><li>Penny zou toevoegen: maak het niet ingewikkelder dan nodig voor een gewone dinsdagavond.</li><li>Leonard zou vooral wantrouwig zijn bij bewerkte vegetarische producten met lange etiketten.</li></ul></div>
+        <div class="rulebox" style="margin-top:14px;border-color:rgba(240,180,76,.25);background:rgba(240,180,76,.08);"><div style="font-weight:700;">Penny’s reality check</div><div class="tiny" style="margin-top:8px;">Er zullen avonden zijn waarop een veilige bowl wint van culinaire ambitie. Penny zou dat praktisch noemen, Leonard geruststellend en Sheldon simpelweg correct.</div></div>
+      </section>
+    </div>`;
+}
+function foodsView() {
+  const q = (state.foodQuery || "").toLowerCase();
+  const status = state.foodStatus || "all";
+  const category = state.foodCategory || "all";
+  const categories = ["all"].concat(Array.from(new Set(foods.map(f => f.category))).sort());
+  const rows = foods.filter(f => (
+    (!q || [f.name,f.category,f.note].join(" ").toLowerCase().includes(q)) &&
+    (status === "all" || f.status === status) &&
+    (category === "all" || f.category === category) &&
+    (f.phase.includes(state.profile.currentPhase) || f.status === "FODMAP-arm" || f.status === "Let op")
+  )).sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+  return `<section class="card">
+      <h2 style="margin:0 0 8px;">Sheldon’s Pantry Database</h2>
+      <div class="muted">Mag ik dit eten? Zoek door de pantry-database alsof Sheldon alle keukenkastjes heeft gelabeld en Amy de notities heeft geschreven.</div>
+      <input class="search" id="foodSearch" value="${(state.foodQuery||'').replace(/"/g,'&quot;')}" placeholder="Zoek bijvoorbeeld op tofu, paprika, yoghurt of ui" />
+      <div class="filters">${["all","FODMAP-arm","Let op","FODMAP-rijk"].map(item => `<button class="pill ${status===item?'active':''}" data-foodstatus="${item}">${item==="all"?"Alles":item}</button>`).join("")}</div>
+      <div class="filters">${categories.map(item => `<button class="pill ${category===item?'active':''}" data-foodcategory="${item}">${item==="all"?"Alle categorieën":item}</button>`).join("")}</div>
+      <div class="helper">${rows.length} producten zichtbaar in fase <strong>${phaseLabel(state.profile.currentPhase)}</strong>.</div>
+    </section>
+    <div class="gridcards" style="margin-top:14px;">${rows.map(f => `<article class="foodcard"><div class="foodhead"><span class="badge ${clsStatus(f.status)}">${f.status}</span><span class="badge">${f.category}</span></div><h3 class="foodname">${f.name}</h3><div class="tiny" style="margin-top:6px;">Portie: ${f.portion}</div><div class="foodnote">${f.note}</div></article>`).join("")}</div>`;
+}
+function mealsView() {
+  const q = (state.mealQuery || "").toLowerCase();
+  const rows = meals.filter(m => m.phase.includes(state.profile.currentPhase) && (!q || [m.name,m.ingredients.join(" "),m.notes].join(" ").toLowerCase().includes(q)));
+  return `<section class="card">
+      <h2 style="margin:0 0 8px;">Penny’s Take-away Theorie</h2>
+      <div class="muted">Vegetarische comfortrecepten voor avonden waarop Penny gemak wil, Leonard rust zoekt en Sheldon het protocol niet wil breken.</div>
+      <input class="search" id="mealSearch" value="${(state.mealQuery||'').replace(/"/g,'&quot;')}" placeholder="Zoek op gerecht, ingrediënt of iets als pasta, tofu, rijst of feta" />
+      <div class="helper">${rows.length} avondmaaltijden zichtbaar in fase <strong>${phaseLabel(state.profile.currentPhase)}</strong>.</div>
+    </section>
+    <div class="mealgrid">${rows.map(m => `<article class="mealcard"><div class="mealhero"><div class="mealemoji">${m.emoji||"🍽️"}</div><div class="badge">Protocol-goedgekeurd</div></div><div class="mealbody"><h3 class="mealname">${m.name}</h3><div class="meta">⏱️ ${m.prep} min · 👩‍🍳 ${m.difficulty}</div><div class="chips">${m.phase.map(p => `<span class="chip phasechip">${phaseLabel(p)}</span>`).join("")}</div><div class="sectiontitle">Ingrediënten</div><div class="chips">${m.ingredients.map(i => `<span class="chip">${i}</span>`).join("")}</div><div class="sectiontitle">Bereiding</div><div class="tiny" style="line-height:1.6">${m.recipe}</div><div class="mealnote">${m.notes}</div></div></article>`).join("")}</div>`;
+}
+function logView() {
+  const logs = [...state.mealLogs].reverse();
+  return `<div class="two-col"><section class="card formcard"><h2 style="margin:0;">Amy’s Labjournaal</h2><div class="muted" style="margin-top:6px;">Leg vast wat er gegeten is, alsof je een experiment bijhoudt maar dan met meer comfort en minder drama.</div><input id="mealDate" type="date" value="${today()}" /><select id="mealType"><option>Ontbijt</option><option>Lunch</option><option selected>Diner</option><option>Snack</option></select><input id="mealTitle" placeholder="Naam maaltijd" /><textarea id="mealFoods" placeholder="Gebruikte ingrediënten of producten"></textarea><textarea id="mealNotes" placeholder="Notities"></textarea><button class="btn primary" style="margin-top:12px;width:100%;" data-action="saveMeal">Opslaan</button></section><section class="card"><h2 style="margin:0;">Recente observaties</h2><div class="muted" style="margin-top:6px;">Terugkijken helpt sneller patronen zien.</div><div class="listcol" style="margin-top:14px;">${logs.length ? logs.map(m => `<article class="entry"><h4>${m.title}</h4><div class="tiny">${m.date} · ${m.mealType}</div><div style="margin-top:8px;">${m.foods}</div>${m.notes ? `<div class="tiny" style="margin-top:8px;">${m.notes}</div>` : ""}</article>`).join("") : '<div class="entry"><div class="tiny">Nog geen maaltijden toegevoegd.</div></div>'}</div></section></div>`;
+}
+function symptomsView() {
+  const logs = [...state.symptomLogs].reverse();
+  const sliders = [
+    ["bloating","Opgeblazen gevoel",10],["gas","Winderigheid",10],["nausea","Misselijkheid",10],["diarrhea","Brijige/waterdunne ontlasting",10],["constipation","Verstopping",10],["pain","Buikpijn/krampen",10],["fatigue","Vermoeidheid",5],["impact","Totale hinder",10]
+  ];
+  return `<div class="two-col"><section class="card formcard"><h2 style="margin:0;">Raj’s Klachtenobservatorium</h2><div class="muted" style="margin-top:6px;">Een iets te nauwkeurige maar heel handige buikmonitor. Alles blijft lokaal op dit apparaat.</div><input id="symDate" type="date" value="${today()}" />${sliders.map(s => `<div class="rangebox"><div style="display:flex;justify-content:space-between;gap:10px;"><div>${s[1]}</div><div><span id="${s[0]}Val">0</span>/${s[2]}</div></div><input type="range" min="0" max="${s[2]}" value="0" id="${s[0]}" /></div>`).join("")}<textarea id="symNotes" placeholder="Eventuele opmerkingen"></textarea><button class="btn primary" style="margin-top:12px;width:100%;" data-action="saveSym">Klachten opslaan</button></section><section class="card"><h2 style="margin:0;">Laatste registraties</h2><div class="muted" style="margin-top:6px;">Net genoeg detail om iets van patronen terug te zien.</div><div class="listcol" style="margin-top:14px;">${logs.length ? logs.map(x => `<article class="entry"><h4>${x.date}</h4><div class="tiny">Hinder ${x.impact}/10 · Vermoeidheid ${x.fatigue}/5</div><div class="tiny" style="margin-top:8px;">Opgeblazen ${x.bloating} · Buikpijn ${x.pain} · Misselijkheid ${x.nausea}</div></article>`).join("") : '<div class="entry"><div class="tiny">Nog geen klachten ingevuld.</div></div>'}</div></section></div>`;
+}
+function stoolView() {
+  const logs = [...state.stoolLogs].reverse();
+  return `<div class="two-col"><section class="card formcard"><h2 style="margin:0;">Howard’s Bristol Observatorium</h2><div class="muted" style="margin-top:6px;">De minst glamoureuze maar opvallend nuttige wetenschappelijke rubriek van de app.</div><input id="stoolDate" type="date" value="${today()}" /><input id="stoolTime" type="time" value="08:00" /><div class="gridcards" style="margin-top:10px;">${bristolTypes.map(t => `<button class="pill ${t.id===4?'active':''}" data-bristol="${t.id}" style="text-align:left;border-radius:18px;">${t.label} · ${t.text}</button>`).join("")}</div><textarea id="stoolNotes" placeholder="Notities"></textarea><button class="btn primary" style="margin-top:12px;width:100%;" data-action="saveStool">Ontlasting opslaan</button></section><section class="card"><h2 style="margin:0;">Laatste registraties</h2><div class="muted" style="margin-top:6px;">Praktisch overzicht zonder omweg.</div><div class="listcol" style="margin-top:14px;">${logs.length ? logs.map(x => { const b = bristolTypes.find(t => t.id === x.bristol); return `<article class="entry"><h4>${x.date} · ${x.time}</h4><div class="tiny">${b.label} — ${b.text}</div>${x.notes ? `<div class="tiny" style="margin-top:8px;">${x.notes}</div>` : ""}</article>`; }).join("") : '<div class="entry"><div class="tiny">Nog geen ontlasting geregistreerd.</div></div>'}</div></section></div>`;
+}
+function reintroView() {
+  const logs = [...state.reintroductions].reverse();
+  return `<div class="two-col"><section class="card formcard"><h2 style="margin:0;">Amy’s Herintroductie-experimenten</h2><div class="muted" style="margin-top:6px;">Eén product tegelijk, alsof je een labtest runt maar dan met avondeten in plaats van lasers.</div><select id="reGroup"><option>Fructanen</option><option>Lactose</option><option>Fructose</option><option>Polyolen</option><option>GOS</option></select><input id="reFood" placeholder="Testproduct" /><input id="reStart" type="date" value="${today()}" /><input id="reEnd" type="date" /><select id="reOutcome"><option>Nog bezig</option><option>Goed verdragen</option><option>Lichte klachten</option><option>Niet goed verdragen</option></select><textarea id="reNotes" placeholder="Notities"></textarea><button class="btn primary" style="margin-top:12px;width:100%;" data-action="saveReintro">Opslaan</button></section><section class="card"><h2 style="margin:0;">Testgeschiedenis</h2><div class="muted" style="margin-top:6px;">Handig om samen met de diëtist terug te kijken.</div><div class="listcol" style="margin-top:14px;">${logs.length ? logs.map(x => `<article class="entry"><h4>${x.food}</h4><div class="tiny">${x.group} · ${x.startDate}${x.endDate ? ` t/m ${x.endDate}` : ""} · ${x.outcome}</div>${x.notes ? `<div class="tiny" style="margin-top:8px;">${x.notes}</div>` : ""}</article>`).join("") : '<div class="entry"><div class="tiny">Nog geen herintroducties vastgelegd.</div></div>'}</div></section></div>`;
+}
+function bindCommon() {
+  document.querySelectorAll("[data-jump]").forEach(btn => btn.onclick = () => { state.currentTab = btn.dataset.jump; saveState(); render(); });
+  document.querySelectorAll("[data-phase]").forEach(btn => btn.onclick = () => { state.profile.currentPhase = btn.dataset.phase; saveState(); render(); });
+  const fs = document.getElementById("foodSearch"); if (fs) fs.oninput = e => { state.foodQuery = e.target.value; saveState(); render(); };
+  document.querySelectorAll("[data-foodstatus]").forEach(btn => btn.onclick = () => { state.foodStatus = btn.dataset.foodstatus; saveState(); render(); });
+  document.querySelectorAll("[data-foodcategory]").forEach(btn => btn.onclick = () => { state.foodCategory = btn.dataset.foodcategory; saveState(); render(); });
+  const ms = document.getElementById("mealSearch"); if (ms) ms.oninput = e => { state.mealQuery = e.target.value; saveState(); render(); };
+  const saveMeal = document.querySelector('[data-action="saveMeal"]');
+  if (saveMeal) saveMeal.onclick = () => {
+    const item = { id: crypto.randomUUID(), date: document.getElementById('mealDate').value || today(), mealType: document.getElementById('mealType').value, title: document.getElementById('mealTitle').value.trim(), foods: document.getElementById('mealFoods').value.trim(), notes: document.getElementById('mealNotes').value.trim() };
+    if (!item.title) return alert("Geef de maaltijd een naam.");
+    state.mealLogs.push(item); saveState(); render();
+  };
+  const saveSym = document.querySelector('[data-action="saveSym"]');
+  if (saveSym) {
+    ["bloating","gas","nausea","diarrhea","constipation","pain","fatigue","impact"].forEach(id => {
+      const input = document.getElementById(id); if (input) input.oninput = () => document.getElementById(id+"Val").textContent = input.value;
+    });
+    saveSym.onclick = () => {
+      const item = { id: crypto.randomUUID(), date: document.getElementById('symDate').value || today(), bloating:+document.getElementById('bloating').value, gas:+document.getElementById('gas').value, nausea:+document.getElementById('nausea').value, diarrhea:+document.getElementById('diarrhea').value, constipation:+document.getElementById('constipation').value, pain:+document.getElementById('pain').value, fatigue:+document.getElementById('fatigue').value, impact:+document.getElementById('impact').value, notes:document.getElementById('symNotes').value.trim() };
+      state.symptomLogs.push(item); saveState(); render();
+    };
+  }
+  let selectedBristol = 4;
+  document.querySelectorAll('[data-bristol]').forEach(btn => btn.onclick = () => {
+    selectedBristol = +btn.dataset.bristol;
+    document.querySelectorAll('[data-bristol]').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+  });
+  const saveStool = document.querySelector('[data-action="saveStool"]');
+  if (saveStool) saveStool.onclick = () => {
+    const item = { id: crypto.randomUUID(), date: document.getElementById('stoolDate').value || today(), time: document.getElementById('stoolTime').value || "08:00", bristol:selectedBristol, notes:document.getElementById('stoolNotes').value.trim() };
+    state.stoolLogs.push(item); saveState(); render();
+  };
+  const saveRe = document.querySelector('[data-action="saveReintro"]');
+  if (saveRe) saveRe.onclick = () => {
+    const item = { id: crypto.randomUUID(), group:document.getElementById('reGroup').value, food:document.getElementById('reFood').value.trim(), startDate:document.getElementById('reStart').value || today(), endDate:document.getElementById('reEnd').value, outcome:document.getElementById('reOutcome').value, notes:document.getElementById('reNotes').value.trim() };
+    if (!item.food) return alert("Vul een testproduct in.");
+    state.reintroductions.push(item); saveState(); render();
+  };
+}
+function render() {
+  renderNav();
+  const app = document.getElementById("app");
+  if (state.currentTab === "home") app.innerHTML = homeView();
+  if (state.currentTab === "foods") app.innerHTML = foodsView();
+  if (state.currentTab === "meals") app.innerHTML = mealsView();
+  if (state.currentTab === "log") app.innerHTML = logView();
+  if (state.currentTab === "symptoms") app.innerHTML = symptomsView();
+  if (state.currentTab === "stool") app.innerHTML = stoolView();
+  if (state.currentTab === "reintro") app.innerHTML = reintroView();
+  bindCommon();
+}
+render();
+</script>
+</body>
+</html>
